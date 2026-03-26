@@ -1,1 +1,186 @@
-Hello World
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScriptSpark — Learn Hiragana, Katakana, Hangul & Pinyin</title>
+  <meta name="description" content="Learn Japanese hiragana, katakana, Korean hangul, and Chinese pinyin with spaced repetition, drills, and fun exercises." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP&family=Noto+Sans+KR&family=Noto+Sans+SC&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== NAV ===== -->
+  <nav>
+    <a class="nav-logo" id="navLogoLink">ScriptSpark ⚡</a>
+    <div class="nav-links">
+      <button class="nav-btn active" id="navHome">Home</button>
+      <button class="nav-btn" id="navRef">Reference</button>
+    </div>
+    <div class="xp-bar">
+      <div class="xp-track"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+      <span class="streak" id="streakLabel">🔥 0d ⭐ Lv1</span>
+    </div>
+  </nav>
+
+  <!-- ===== HOME PAGE ===== -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-scripts">
+        <div class="hero-char">あ</div>
+        <div class="hero-char">ア</div>
+        <div class="hero-char">가</div>
+        <div class="hero-char">māáǎà</div>
+      </div>
+      <h1>Learn to <span>Read & Remember</span><br>Asian Scripts</h1>
+      <p>Master Hiragana, Katakana, Hangul, and Pinyin with spaced repetition, flashcards, quizzes, and typing drills.</p>
+      <a class="cta-btn" href="#scripts">Start Learning →</a>
+    </div>
+
+    <div class="section" id="scripts">
+      <div class="section-title">Choose a Script</div>
+      <div class="scripts-grid" id="scriptsGrid"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">How it Works</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem">
+          <div style="font-size:2rem;margin-bottom:0.5rem">🧠</div>
+          <h4 style="margin-bottom:0.4rem">Spaced Repetition</h4>
+          <p style="color:var(--text-muted);font-size:0.9rem">Cards you struggle with appear more often. Mastered ones fade back. Science-backed SM-2 algorithm.</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem">
+          <div style="font-size:2rem;margin-bottom:0.5rem">🃏</div>
+          <h4 style="margin-bottom:0.4rem">4 Drill Modes</h4>
+          <p style="color:var(--text-muted);font-size:0.9rem">Flashcards, multiple-choice, typing drills, and SRS review — each reinforces memory differently.</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem">
+          <div style="font-size:2rem;margin-bottom:0.5rem">🔥</div>
+          <h4 style="margin-bottom:0.4rem">Streaks & XP</h4>
+          <p style="color:var(--text-muted);font-size:0.9rem">Earn XP for every correct answer. Keep your daily streak to build unstoppable habits.</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem">
+          <div style="font-size:2rem;margin-bottom:0.5rem">📈</div>
+          <h4 style="margin-bottom:0.4rem">Track Progress</h4>
+          <p style="color:var(--text-muted);font-size:0.9rem">Visual charts show your accuracy over time. See exactly which characters need work.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCRIPT DETAIL PAGE ===== -->
+  <div class="page" id="page-detail">
+    <div class="detail-header">
+      <button class="back-btn" id="detailBack">← Back</button>
+      <div>
+        <h2 class="detail-title" id="detailTitle"></h2>
+        <div class="detail-lang" id="detailLang"></div>
+        <div style="color:var(--text-muted);font-size:0.9rem;margin-top:0.2rem" id="detailDesc"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <!-- Stats row -->
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="val" id="statDue" style="color:var(--danger)">0</div>
+          <div class="lbl">Due</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="statLearning" style="color:var(--warning)">0</div>
+          <div class="lbl">Learning</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="statMastered" style="color:var(--success)">0</div>
+          <div class="lbl">Mastered</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="statTotal">0</div>
+          <div class="lbl">Total</div>
+        </div>
+      </div>
+
+      <!-- Progress chart -->
+      <div class="chart-wrap">
+        <h4>Session History</h4>
+        <canvas id="progressChart"></canvas>
+      </div>
+
+      <!-- Drill modes -->
+      <h3 style="margin-bottom:1rem">Study Modes</h3>
+      <div class="mode-grid">
+        <div class="mode-card" id="btnSRS">
+          <span class="mode-icon">🧠</span>
+          <h4>SRS Review</h4>
+          <p>Review only cards due today using spaced repetition</p>
+        </div>
+        <div class="mode-card" id="btnFlash">
+          <span class="mode-icon">🃏</span>
+          <h4>Flashcards</h4>
+          <p>Flip through cards at your own pace, no pressure</p>
+        </div>
+        <div class="mode-card" id="btnMC">
+          <span class="mode-icon">❓</span>
+          <h4>Multiple Choice</h4>
+          <p>Pick the correct reading from 4 options</p>
+        </div>
+        <div class="mode-card" id="btnType">
+          <span class="mode-icon">⌨️</span>
+          <h4>Type It</h4>
+          <p>Type the romanization — the hardest and most effective drill</p>
+        </div>
+      </div>
+
+      <!-- Character table -->
+      <h3 style="margin-top:2rem;margin-bottom:0.5rem">Characters</h3>
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:0.5rem">
+        <span style="border:1px solid var(--danger);border-radius:4px;padding:2px 6px;font-size:0.75rem">due</span>
+        <span style="border:1px solid var(--warning);border-radius:4px;padding:2px 6px;font-size:0.75rem;margin-left:0.4rem">learning</span>
+        <span style="border:1px solid var(--success);border-radius:4px;padding:2px 6px;font-size:0.75rem;margin-left:0.4rem">mastered</span>
+      </p>
+      <div id="charTableWrap"></div>
+    </div>
+  </div>
+
+  <!-- ===== DRILL PAGE ===== -->
+  <div class="page" id="page-drill">
+    <div class="drill-wrap">
+      <div class="drill-top">
+        <span class="drill-title" id="drillCounter">1 / 20</span>
+        <button class="drill-quit" id="drillQuit">Quit</button>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="drillProgressFill" style="width:0%"></div>
+      </div>
+      <div id="drillContent" style="width:100%;display:flex;flex-direction:column;align-items:center"></div>
+    </div>
+  </div>
+
+  <!-- ===== REFERENCE PAGE ===== -->
+  <div class="page" id="page-reference">
+    <div class="section">
+      <h2 style="margin-bottom:1.5rem">Reference Charts</h2>
+      <div class="group-tabs" style="margin-bottom:1.5rem">
+        <button class="ref-script-btn group-tab active" data-script="hiragana">Hiragana</button>
+        <button class="ref-script-btn group-tab" data-script="katakana">Katakana</button>
+        <button class="ref-script-btn group-tab" data-script="hangul">Hangul</button>
+        <button class="ref-script-btn group-tab" data-script="pinyin">Pinyin</button>
+      </div>
+      <div id="refContent"></div>
+    </div>
+  </div>
+
+</div><!-- #app -->
+
+<script src="data.js"></script>
+<script src="srs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
